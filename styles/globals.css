@@ -1,0 +1,422 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Game Boy Font Stack */
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+/* Root Variables for Game Boy Colors */
+:root {
+  --gameboy-darkest: #0f380f;
+  --gameboy-dark: #306230;
+  --gameboy-light: #8bac0f;
+  --gameboy-lightest: #9bbc0f;
+  --gameboy-shell: #8b956d;
+  --gameboy-shell-dark: #6d7555;
+  --gameboy-screen-border: #2d2d2d;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  background-color: var(--gameboy-shell);
+  color: var(--gameboy-darkest);
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+/* Disable font smoothing for pixel-perfect text */
+* {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/* Pixelated Image Rendering */
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Game Boy Screen Scan Lines Effect */
+.scan-lines {
+  position: relative;
+}
+
+.scan-lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    var(--gameboy-darkest) 2px,
+    var(--gameboy-darkest) 4px
+  );
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Game Boy Screen Glow Effect */
+.screen-glow {
+  box-shadow: 
+    inset 0 0 20px rgba(139, 188, 15, 0.3),
+    inset 0 0 40px rgba(139, 188, 15, 0.1);
+}
+
+/* Retro Button Styles */
+.pixel-button {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pixel-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pixel-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pixel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Game Boy D-Pad Styles */
+.dpad {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  background-color: #4a4a4a;
+  border-radius: 8px;
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dpad::before,
+.dpad::after {
+  content: '';
+  position: absolute;
+  background-color: #333;
+  border-radius: 2px;
+}
+
+.dpad::before {
+  top: 50%;
+  left: 20%;
+  width: 60%;
+  height: 20%;
+  transform: translateY(-50%);
+}
+
+.dpad::after {
+  left: 50%;
+  top: 20%;
+  width: 20%;
+  height: 60%;
+  transform: translateX(-50%);
+}
+
+/* Game Boy Action Buttons */
+.action-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-weight: bold;
+  font-size: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 
+    0 3px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.action-button:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.action-button.a-button {
+  background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+}
+
+.action-button.b-button {
+  background: linear-gradient(145deg, #a855f7, #9333ea);
+}
+
+/* Pokeball Styles */
+.pokeball {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  background: linear-gradient(
+    180deg,
+    #dc2626 0%,
+    #dc2626 45%,
+    #000 45%,
+    #000 55%,
+    #fff 55%,
+    #fff 100%
+  );
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pokeball::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pokeball.used {
+  background: var(--gameboy-dark);
+  opacity: 0.5;
+}
+
+.pokeball.used::after {
+  background: #666;
+  border-color: #333;
+}
+
+/* Type Badge Styles */
+.type-badge {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 2px solid #333;
+  background-color: #000;
+  color: var(--gameboy-lightest);
+  display: inline-block;
+}
+
+/* Game Boy Screen Border Effect */
+.screen-border {
+  border: 4px solid var(--gameboy-screen-border);
+  border-radius: 4px;
+  box-shadow: 
+    inset 0 0 0 2px #1a1a1a,
+    inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Loading Animation */
+@keyframes gameboy-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.gameboy-pulse {
+  animation: gameboy-pulse 1s ease-in-out infinite;
+}
+
+/* Progress Bar */
+.progress-bar {
+  background-color: var(--gameboy-lightest);
+  border: 2px solid var(--gameboy-dark);
+  height: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--gameboy-darkest);
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+/* Typing Animation for Pokedex */
+@keyframes typing-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-cursor {
+  animation: typing-cursor 1s infinite;
+}
+
+/* Retro Modal Overlay */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+/* Game Boy Shell Styling */
+.gameboy-shell {
+  background: linear-gradient(
+    145deg,
+    var(--gameboy-shell) 0%,
+    var(--gameboy-shell-dark) 100%
+  );
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .gameboy-shell {
+    margin: 8px;
+    border-radius: 8px;
+  }
+  
+  .pixel-button {
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+  
+  .action-button {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+  
+  .dpad {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Screen Size Classes */
+.screen-sm {
+  min-height: 320px;
+}
+
+.screen-md {
+  min-height: 400px;
+}
+
+.screen-lg {
+  min-height: 480px;
+}
+
+/* Utility Classes for Game Boy Effects */
+.pixel-perfect {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mono-text {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+.mono-bold {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.gameboy-green {
+  color: var(--gameboy-lightest);
+}
+
+.gameboy-dark-green {
+  color: var(--gameboy-dark);
+}
+
+.gameboy-darkest {
+  color: var(--gameboy-darkest);
+}
+
+/* Custom Scrollbar for Game Boy Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gameboy-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gameboy-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gameboy-darkest);
+}
+
+/* Focus States for Accessibility */
+.pixel-button:focus,
+.action-button:focus {
+  outline: 2px solid var(--gameboy-lightest);
+  outline-offset: 2px;
+}
+
+/* Disable Selection for UI Elements */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* File Input Styling */
+input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 0.1px;
+  height: 0.1px;
+  overflow: hidden;
+}
